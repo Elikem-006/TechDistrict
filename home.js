@@ -4,9 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     const CATEGORY_IMAGES = {
-        Laptops: "images/Asus-front.jpeg",
-        Bags: "images/bags-2.jpeg",
-        Accessories: "images/wireless-mouse.jpeg"
+        Laptops: "Asus-front.jpeg",
+        Bags: "bags-2.jpeg",
+        Accessories: "wireless-mouse.jpeg"
     };
 
     // Build the category cards: a photo, the name, and how many items are inside.
