@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - TechDistrict</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tech<span>District</span></a>
+            <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="index.html#about">About</a>
+            </nav>
+            <button class="cart-btn" data-cart-open aria-label="Open cart">
+                Cart <span class="badge" data-cart-count>0</span>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section class="section">
+            <div class="container product-detail" id="product-detail"></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="logo">Tech<span>District</span></a>
+                <p>Authentic &amp; quality laptops and accessories, delivered nationwide.</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul class="footer-list">
+                    <li><a href="https://wa.me/233553607659" target="_blank" rel="noopener">WhatsApp : 055 360 7659</a>
+                    </li>
+                    <li>North Legon, Farmers Haus</li>
+                    <li>Nationwide delivery</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Shop</h3>
+                <ul class="footer-list">
+                    <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                    <li><a href="shop.html?category=Bags">Bags</a></li>
+                    <li><a href="shop.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year">2026</span> TechDistrict. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- Cart drawer -->
+    <div class="overlay" data-cart-close></div>
+    <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+        <div class="cart-head">
+            <h2>Your cart</h2>
+            <button class="icon-btn" data-cart-close aria-label="Close cart">✕</button>
+        </div>
+        <ul class="cart-items" id="cart-items"></ul>
+        <div class="cart-foot">
+            <div class="cart-total">
+                <span>Total</span><strong id="cart-total"> GHS 0.00</strong>
+            </div>
+            <button class="btn btn-block" data-checkout>Checkout</button>
+            <button class="btn btn-ghost btn-block btn-clear" data-clear>Clear cart</button>
+        </div>
+    </aside>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/product.js"></script>
+</body>
+
+</html>

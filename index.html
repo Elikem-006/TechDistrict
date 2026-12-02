@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDistrict | Laptops &amp; Accessories</title>
+    <meta name="description"
+        content="Shop quality laptops, laptop bags and accessories at TechDistrict. Affordable laptops, reliable service and nationwide delivery across Ghana.">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav">
+            <a href="index.html" class="logo">Tech<span>District</span></a>
+            <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+            <nav class="nav-links">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="#about">About</a>
+            </nav>
+            <button class="cart-btn" data-cart-open aria-label="Open cart">
+                Cart <span class="badge" data-cart-count>0</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <p class="eyebrow">Your next laptop starts here</p>
+                    <h1>The right laptop. The right price.</h1>
+                    <p class="lead">
+                        From everyday essentials to high-performance machines,
+                        find a laptop that works for you at TechDistrict.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="shop.html" class="btn">Shop laptops</a>
+                        <a href="#featured" class="btn btn-ghost">Explore our collection</a>
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                    <div class="blob b1"></div>
+                    <div class="blob b2"></div>
+                    <div class="blob b3"></div>
+                    <img class="hero-logo" src="images/logo-icon.png" alt="">
+                </div>
+            </div>
+        </section>
+
+        <!-- BUSINESS BENEFITS -->
+        <section class="perks">
+            <div class="container perks-grid">
+                <div>
+                    <strong>Free delivery in Accra</strong>
+                    <span>For qualified purchases only</span>
+                </div>
+                <div>
+                    <strong>Quality laptops</strong>
+                    <span>Carefully checked before purchase</span>
+                </div>
+                <div>
+                    <strong>Nationwide delivery</strong>
+                    <span>We deliver across Ghana</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="section" id="featured">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Featured laptops</h2>
+                    <a href="shop.html" class="link">View all &rarr;</a>
+                </div>
+
+                <div class="grid" id="featured-grid"></div>
+            </div>
+        </section>
+
+        <!-- SHOP BY CATEGORY -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Shop by category</h2>
+                </div>
+
+                <div class="category-grid" id="category-grid"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="container about">
+                <h2>About</h2>
+                <p>
+                    At TechDistrict, we make finding the right laptop simple.
+                    Whether you're a student, professional, business owner
+                    or simply looking to upgrade, we help you find a machine
+                    that fits your needs and budget. From laptops to bags
+                    and accessories, we're here to get you equipped.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="logo">Tech<span>District</span></a>
+                <p>Authentic &amp; quality laptops and accessories, delivered nationwide.</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <ul class="footer-list">
+                    <li><a href="https://wa.me/233553607659" target="_blank" rel="noopener">WhatsApp : 055 360 7659</a>
+                    </li>
+                    <li>North Legon, Farmers Haus</li>
+                    <li>Nationwide delivery</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Shop</h3>
+                <ul class="footer-list">
+                    <li><a href="shop.html?category=Laptops">Laptops</a></li>
+                    <li><a href="shop.html?category=Bags">Bags</a></li>
+                    <li><a href="shop.html?category=Accessories">Accessories</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year">2026</span> TechDistrict. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- CART DRAWER -->
+    <div class="overlay" data-cart-close></div>
+
+    <aside class="cart" id="cart" aria-hidden="true" aria-label="Shopping cart">
+        <div class="cart-head">
+            <h2>Your cart</h2>
+            <button class="icon-btn" data-cart-close aria-label="Close cart">✕</button>
+        </div>
+
+        <ul class="cart-items" id="cart-items"></ul>
+
+        <div class="cart-foot">
+            <div class="cart-total">
+                <span>Total</span>
+                <strong id="cart-total">GHS 0.00</strong>
+            </div>
+            <button class="btn btn-block" data-checkout>Checkout</button>
+            <button class="btn btn-ghost btn-block btn-clear" data-clear>Clear cart</button>
+        </div>
+    </aside>
+
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/home.js"></script>
+</body>
+
+</html>
