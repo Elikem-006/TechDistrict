@@ -9,6 +9,7 @@ const PRODUCTS = [
         price: 10000,
         salePrice: 9000,
         image: "Asus-front.jpeg",
+        images: ["Asus-front.jpeg", "Asus-side.jpeg"],
         hue: 210,
         featured: true,
         description: "AMD Ryzen 7, 16GB RAM, 512GB SSD. A great laptop for work, school and everyday productivity.",
@@ -226,6 +227,7 @@ const PRODUCTS = [
         category: "Laptops",
         price: 7000,
         image: "thinkbook-13s-face.jpeg",
+        images: ["thinkbook-13s-face.jpeg", "thinkbook-13s.jpeg", "thinkbook-13s-ports.jpeg"],
         hue: 210,
         featured: false,
         description: "Intel® Core™ i7, 16GB RAM, 512GB SSD. A beautifully crafted slim laptop with a stunning touchscreen display, powerful 11th Gen Core i7 processor and impressive battery life.",
@@ -251,6 +253,7 @@ const PRODUCTS = [
         category: "Laptops",
         price: 4700,
         image: "surface-laptop-3.jpeg",
+        images: ["surface-laptop-3.jpeg", "surface-laptop-3-face.jpeg", "surface-laptop-3-ports.jpeg"],
         hue: 210,
         featured: true,
         description: "Intel® Core™ i7, 16GB RAM, 256GB SSD.",
@@ -301,6 +304,7 @@ const PRODUCTS = [
         category: "Laptops",
         price: 6200,
         image: "asus-zenbook-14.jpeg",
+        images: ["asus-zenbook-14.jpeg", "asus-zenbook-14-keys.jpeg", "asus-zenbook-14-ports.jpeg"],
         hue: 210,
         featured: false,
         description: "Intel® Core™ i5, 8GB RAM, 512GB SSD. Suitable for light gaming.",
@@ -414,15 +418,18 @@ function priceHTML(p) {
 }
 
 // Builds the image area for a product.
-function productMedia(p) {
-    if (p.image) {
-        return `<img src="${p.image}" alt="${p.name}" loading="lazy" data-hue="${p.hue}" data-initial="${p.name.charAt(0)}">`;
+function productMedia(p, imgSrc = p.image) {
+    if (imgSrc) {
+        return `<img src="${imgSrc}" alt="${p.name}" loading="lazy" data-hue="${p.hue}" data-initial="${p.name.charAt(0)}">`;
     }
     return `<div class="placeholder" style="--h:${p.hue}" aria-hidden="true">${p.name.charAt(0)}</div>`;
 }
 
 // Builds the HTML for product card
 function productCard(p) {
+    const specBadge = p.specs && p.specs.Capacity
+        ? `<span class="card-spec">${p.specs.Capacity}</span>`
+        : "";
     return `
     <article class="card">
         <a class="card-media" href="product.html?id=${p.id}" aria-label="View ${p.name}">
@@ -430,12 +437,15 @@ function productCard(p) {
             ${p.salePrice ? `<span class="sale-tag">Sale</span>` : ""}
         </a>
         <div class="card-body">
-            <p class="card-cat">${p.category}</p>
+            <div class="card-meta">
+                <p class="card-cat">${p.category}</p>
+                ${specBadge}
+            </div>
             <h3 class="card-title"><a href="product.html?id=${p.id}">${p.name}</a></h3>
             <p class="card-desc">${p.description}</p>
             <div class="card-foot">
                 <span class="price-wrap">${priceHTML(p)}</span>
-                <button class="btn btn-small" data-add="${p.id}">Add to cart</button>
+                <button type="button" class="btn btn-small" data-add="${p.id}">Add to cart</button>
             </div>
         </div>
     </article>`;
