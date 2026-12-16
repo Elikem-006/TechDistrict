@@ -3,10 +3,7 @@ const CART_KEY = "techdistrict-cart";
 
 // Free delivery rule: the cart needs at least one laptop AND one bag or accessory.
 function qualifiesForFreeShipping(items) {
-    const products = Object.entries(items)
-        .filter(([, qty]) => Number(qty) > 0)
-        .map(([id]) => PRODUCTS.find(p => p.id === Number(id)))
-        .filter(Boolean);
+    const products = getCartEntries(items).map(e => e.product);
 
     const hasLaptop = products.some(p => p.category === "Laptops");
     const hasExtra = products.some(p =>
@@ -41,6 +38,8 @@ const Cart = {
     },
     // Adds one more of this product.
     add(id) {
+        const target = PRODUCTS.find(p => p.id === Number(id));
+        if (target && isSoldOut(target)) return;
         const items = this.items();
         items[id] = (items[id] || 0) + 1;
         this.save(items);
@@ -56,7 +55,7 @@ const Cart = {
     count() {
         // Only count products that still exist in the catalogue with positive quantity.
         return Object.entries(this.items())
-            .filter(([id, qty]) => qty > 0 && PRODUCTS.some(p => p.id === Number(id)))
+            .filter(([id, qty]) => qty > 0 && PRODUCTS.some(p => p.id === Number(id) && !isSoldOut(p)))
             .reduce((total, [, qty]) => total + qty, 0);
     },
 };
@@ -67,7 +66,7 @@ function getCartEntries(items) {
             product: PRODUCTS.find(p => p.id === Number(id)),
             qty
         }))
-        .filter(e => e.product && e.qty > 0);
+        .filter(e => e.product && e.qty > 0 && !isSoldOut(e.product));
 }
 
 // Redraws the cart drawer and badge counts.
@@ -135,7 +134,7 @@ function renderCart() {
 
 /*-----Fixed Toast Notification System-----*/
 const TOAST_ICONS = {
-    success: "✓",
+    success: "\u2713",
     error: "!",
     info: "i"
 };
@@ -199,7 +198,7 @@ function toast(message, options) {
     closeBtn.type = "button";
     closeBtn.className = "toast-close";
     closeBtn.setAttribute("aria-label", "Dismiss notification");
-    closeBtn.textContent = "✕";
+    closeBtn.textContent = "\u2715";
     closeBtn.addEventListener("click", () => dismissToast(el));
 
     el.append(badge, body, closeBtn);

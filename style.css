@@ -1837,3 +1837,7 @@ h2 {
         scroll-behavior: auto !important;
     }
 }
+
+/* Out-of-stock badge: same shape as the Sale badge, black instead of orange */
+.sale-tag.stock-tag { background: #111; }
+.btn[disabled], .btn:disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }

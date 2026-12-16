@@ -35,7 +35,7 @@ function galleryHTML(p) {
         <div class="product-gallery">
             <div class="product-media" id="product-media">
                 ${productMedia(p, primary)}
-                ${p.salePrice ? `<span class="sale-tag">Sale</span>` : ""}
+                ${badgeHTML(p)}
             </div>
             ${thumbs}
         </div>`;
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <h1>${p.name}</h1>
             <p class="product-price">${priceHTML(p)}</p>
             <p class="product-desc">${p.description}</p>
-            <button type="button" class="btn product-cta" data-add="${p.id}">Add to cart</button>
+            ${addButtonHTML(p, "btn product-cta")}
             <p class="product-delivery-note">${deliveryHint}</p>
             ${specsHTML(p)}
         </div>`;
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <span class="product-sticky-name">${p.name}${capacity}</span>
                 <span class="product-sticky-price">${formatPrice(currentPrice(p))}</span>
             </div>
-            <button type="button" class="btn btn-small" data-add="${p.id}">Add to cart</button>`;
+            ${addButtonHTML(p, "btn btn-small")}`;
     }
 
     // Switch main photo when user selects a thumbnail

@@ -425,6 +425,24 @@ function productMedia(p, imgSrc = p.image) {
     return `<div class="placeholder" style="--h:${p.hue}" aria-hidden="true">${p.name.charAt(0)}</div>`;
 }
 
+// Out-of-stock helpers: a product is sold out when its stock is exactly 0.
+function isSoldOut(p) {
+    return p.stockQuantity !== undefined && p.stockQuantity !== null && Number(p.stockQuantity) === 0;
+}
+
+// Corner badge: "Out of stock" wins over "Sale".
+function badgeHTML(p) {
+    if (isSoldOut(p)) return `<span class="sale-tag stock-tag">Out of stock</span>`;
+    return p.salePrice ? `<span class="sale-tag">Sale</span>` : "";
+}
+
+// Add to cart button, or a disabled "Out of stock" button.
+function addButtonHTML(p, cls) {
+    if (isSoldOut(p)) {
+        return `<button type="button" class="${cls}" disabled aria-disabled="true">Out of stock</button>`;
+    }
+    return `<button type="button" class="${cls}" data-add="${p.id}">Add to cart</button>`;
+}
 // Builds the HTML for product card
 function productCard(p) {
     const specBadge = p.specs && p.specs.Capacity
@@ -434,7 +452,7 @@ function productCard(p) {
     <article class="card">
         <a class="card-media" href="product.html?id=${p.id}" aria-label="View ${p.name}">
             ${productMedia(p)}
-            ${p.salePrice ? `<span class="sale-tag">Sale</span>` : ""}
+            ${badgeHTML(p)}
         </a>
         <div class="card-body">
             <div class="card-meta">
@@ -445,7 +463,7 @@ function productCard(p) {
             <p class="card-desc">${p.description}</p>
             <div class="card-foot">
                 <span class="price-wrap">${priceHTML(p)}</span>
-                <button type="button" class="btn btn-small" data-add="${p.id}">Add to cart</button>
+                ${addButtonHTML(p, "btn btn-small")}
             </div>
         </div>
     </article>`;
