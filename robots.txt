@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techdistrict-shop.vercel.app/sitemap.xml
