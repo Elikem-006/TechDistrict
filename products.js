@@ -398,9 +398,12 @@ let PRODUCTS = [
 // Make the list of categories automatically from the products.
 let CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
 
-// Turns a number into money text, e.g. 9000 becomes "GHS 9000.00".
+// Turns a number into money text, e.g. 9000 becomes "GHS 9,000.00".
 function formatPrice(n) {
-    return "GHS " + n.toFixed(2);
+    return "GHS " + Number(n).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
 
 // The price a customer actually pays: the sale price if there is one.

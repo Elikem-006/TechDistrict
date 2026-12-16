@@ -41,6 +41,88 @@ function galleryHTML(p) {
         </div>`;
 }
 
+function setRobotsMeta(content) {
+    let robots = document.querySelector('meta[name="robots"]');
+
+    if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+    }
+
+    robots.content = content;
+}
+
+function updateProductSEO(p) {
+    const soldOut = isSoldOut(p);
+
+    // Prevent sold-out products from appearing in search results.
+    setRobotsMeta(soldOut ? "noindex, follow" : "index, follow");
+
+    const canonicalURL = `${location.origin}/product.html?id=${p.id}`;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+        canonical = document.createElement("link");
+        canonical.rel = "canonical";
+        document.head.appendChild(canonical);
+    }
+    canonical.href = canonicalURL;
+
+    const description = `Shop ${p.name} at TechDistrict Ghana for ${formatPrice(currentPrice(p))}. ${p.description || ""}`
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 160);
+
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+        metaDescription = document.createElement("meta");
+        metaDescription.name = "description";
+        document.head.appendChild(metaDescription);
+    }
+    metaDescription.content = description;
+
+    const images = (Array.isArray(p.images) && p.images.length
+        ? p.images
+        : [p.image]
+    ).filter(Boolean).map(src => new URL(src, location.origin).href);
+
+    const productSchema = {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": p.name,
+        "description": p.description || "",
+        "image": images,
+        "url": canonicalURL,
+        "offers": {
+            "@type": "Offer",
+            "priceCurrency": "GHS",
+            "price": Number(currentPrice(p)).toFixed(2),
+            "availability": soldOut
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/InStock",
+            "url": canonicalURL
+        }
+    };
+
+    if (p.brand) {
+        productSchema.brand = {
+            "@type": "Brand",
+            "name": p.brand
+        };
+    }
+
+    let schema = document.getElementById("product-schema");
+    if (!schema) {
+        schema = document.createElement("script");
+        schema.id = "product-schema";
+        schema.type = "application/ld+json";
+        document.head.appendChild(schema);
+    }
+
+    schema.textContent = JSON.stringify(productSchema);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     await (window.TD_PRODUCTS_READY || Promise.resolve());
     const root = document.getElementById("product-detail");
@@ -51,15 +133,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     const p = PRODUCTS.find(item => item.id === id);
 
     if (!p) {
+        document.title = "Product Not Found — TechDistrict";
+        setRobotsMeta("noindex, follow");
+
         if (stickyBar) stickyBar.hidden = true;
+
         root.innerHTML = `
-            <div class="not-found">
-                <h1>Product not found</h1>
-                <p class="lead">We couldn't find that product. It may have been removed.</p>
-                <a href="shop.html" class="btn">Back to the shop</a>
-            </div>`;
+        <div class="not-found">
+            <h1>Product not found</h1>
+            <p class="lead">We couldn't find that product. It may have been removed.</p>
+            <a href="shop.html" class="btn">Back to the shop</a>
+        </div>`;
         return;
     }
+
+    updateProductSEO(p);
 
     document.title = `${p.name} — TechDistrict`;
 
