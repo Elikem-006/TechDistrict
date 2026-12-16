@@ -6,6 +6,7 @@ function specsHTML(p) {
 
     const preferredOrder = [
         "Processor",
+        "Generation",
         "Memory",
         "Storage",
         "Display",
