@@ -234,86 +234,131 @@
     }
 
     function renderProducts() {
-        const query = $("admin-search").value.trim().toLowerCase();
-        const category = $("admin-category-filter").value;
-        const status = $("admin-status-filter").value;
+    const query = $("admin-search").value.trim().toLowerCase();
+    const category = $("admin-category-filter").value;
+    const status = $("admin-status-filter").value;
 
-        const filtered = state.products.filter(product => {
-            const searchable = [
-                product.name,
-                product.brand,
-                product.category,
-                product.description,
-                JSON.stringify(product.specs || {})
-            ].join(" ").toLowerCase();
+    const filtered = state.products.filter(product => {
+        const searchable = [
+            product.name,
+            product.brand,
+            product.category,
+            product.description,
+            JSON.stringify(product.specs || {})
+        ].join(" ").toLowerCase();
 
-            return (!query || searchable.includes(query)) &&
-                (category === "All" || product.category === category) &&
-                (status === "all" || getStockStatus(product) === status);
-        });
+        return (!query || searchable.includes(query)) &&
+            (category === "All" || product.category === category) &&
+            (status === "all" || getStockStatus(product) === status);
+    });
 
-        $("admin-count").textContent =
-            `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+    $("admin-count").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
 
-        const wrap = $("admin-products-wrap");
+    const wrap = $("admin-products-wrap");
 
-        if (!filtered.length) {
-            wrap.innerHTML = '<p class="admin-loading">No products match your filters.</p>';
-            return;
-        }
-
-        wrap.innerHTML = `
-            <table class="admin-table">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Category</th>
-                        <th>Price</th>
-                        <th>Stock</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${filtered.map(product => {
-                        const status = getStockStatus(product);
-                        const image = getImageUrl(product.image);
-
-                        return `
-                            <tr>
-                                <td>
-                                    <div class="admin-product-cell">
-                                        ${image
-                                            ? `<img src="${escapeHTML(image)}" alt="" class="admin-product-thumb" onerror="this.style.display='none'">`
-                                            : ""}
-                                        <div>
-                                            <strong>${escapeHTML(product.name)}</strong>
-                                            <small>${escapeHTML(product.brand || "")}</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>${escapeHTML(product.category)}</td>
-                                <td>
-                                    <strong>${money(product.sale_price || product.price)}</strong>
-                                    ${product.sale_price
-                                        ? `<small class="admin-old-price">${money(product.price)}</small>`
-                                        : ""}
-                                </td>
-                                <td>${Number(product.stock_quantity || 0)}</td>
-                                <td><span class="status-pill status-${status}">${statusLabel(status)}</span></td>
-                                <td>
-                                    <div class="admin-row-actions">
-                                        <button type="button" class="btn btn-ghost btn-small" data-edit="${product.id}">Edit</button>
-                                        <button type="button" class="btn btn-ghost btn-small admin-btn-danger" data-delete="${product.id}">Delete</button>
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    }).join("")}
-                </tbody>
-            </table>
-        `;
+    if (!filtered.length) {
+        wrap.innerHTML = '<p class="admin-loading">No products match your filters.</p>';
+        return;
     }
+
+    wrap.innerHTML = `
+        <div class="admin-mobile-list">
+            ${filtered.map(product => {
+                const productStatus = getStockStatus(product);
+                const image = getImageUrl(product.image);
+
+                return `
+                    <article class="admin-item-card">
+                        <div class="admin-item-top">
+                            ${image
+                                ? `<img src="${escapeHTML(image)}" alt="" class="admin-thumb" onerror="this.style.display='none'">`
+                                : `<div class="admin-thumb-ph">${escapeHTML((product.name || "?").charAt(0))}</div>`
+                            }
+                            <div class="admin-item-title">
+                                <strong>${escapeHTML(product.name)}</strong>
+                                <div class="admin-item-sub">
+                                    ${escapeHTML(product.brand || "")} · ${escapeHTML(product.category || "")}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <strong>${money(product.sale_price || product.price)}</strong>
+                            ${product.sale_price
+                                ? `<small class="admin-old-price">${money(product.price)}</small>`
+                                : ""}
+                        </div>
+
+                        <div class="admin-badges">
+                            <span class="status-pill status-${productStatus}">
+                                ${statusLabel(productStatus)}
+                            </span>
+                            <span class="status-pill">
+                                Stock: ${Number(product.stock_quantity || 0)}
+                            </span>
+                        </div>
+
+                        <div class="admin-item-actions">
+                            <button type="button" class="btn btn-ghost btn-small" data-edit="${product.id}">Edit</button>
+                            <button type="button" class="btn btn-ghost btn-small admin-btn-danger" data-delete="${product.id}">Delete</button>
+                        </div>
+                    </article>
+                `;
+            }).join("")}
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${filtered.map(product => {
+                    const productStatus = getStockStatus(product);
+                    const image = getImageUrl(product.image);
+
+                    return `
+                        <tr>
+                            <td>
+                                <div class="admin-product-cell">
+                                    ${image
+                                        ? `<img src="${escapeHTML(image)}" alt="" class="admin-product-thumb" onerror="this.style.display='none'">`
+                                        : ""}
+                                    <div>
+                                        <strong>${escapeHTML(product.name)}</strong>
+                                        <small>${escapeHTML(product.brand || "")}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>${escapeHTML(product.category)}</td>
+                            <td>
+                                <strong>${money(product.sale_price || product.price)}</strong>
+                                ${product.sale_price
+                                    ? `<small class="admin-old-price">${money(product.price)}</small>`
+                                    : ""}
+                            </td>
+                            <td>${Number(product.stock_quantity || 0)}</td>
+                            <td><span class="status-pill status-${productStatus}">${statusLabel(productStatus)}</span></td>
+                            <td>
+                                <div class="admin-row-actions">
+                                    <button type="button" class="btn btn-ghost btn-small" data-edit="${product.id}">Edit</button>
+                                    <button type="button" class="btn btn-ghost btn-small admin-btn-danger" data-delete="${product.id}">Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("")}
+            </tbody>
+        </table>
+    `;
+}
 
     function openProductModal(product = null) {
         state.editingId = product?.id ?? null;
