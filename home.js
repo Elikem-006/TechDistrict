@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await (window.TD_PRODUCTS_READY || Promise.resolve());
     const featured = document.getElementById("featured-grid");
     featured.innerHTML = PRODUCTS.filter(p => p.featured).slice(0, 4).map(productCard).join("");
 

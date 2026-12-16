@@ -41,7 +41,8 @@ function galleryHTML(p) {
         </div>`;
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await (window.TD_PRODUCTS_READY || Promise.resolve());
     const root = document.getElementById("product-detail");
     const stickyBar = document.getElementById("product-sticky-bar");
 

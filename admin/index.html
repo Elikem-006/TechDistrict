@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | TechDistrict</title>
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-body">
+    <!-- Auth Gate View -->
+    <main class="admin-auth-wrap" id="auth-view">
+        <section class="admin-auth-card" aria-labelledby="auth-heading">
+            <a href="../index.html" class="logo">Tech<span>District</span></a>
+            <p class="eyebrow">Private Admin Console</p>
+            <h1 id="auth-heading">Sign in to manage catalogue</h1>
+            <p class="lead">Authorized administrators only. Public account registration is disabled.</p>
+
+            <div class="admin-alert" id="auth-error" role="alert" hidden></div>
+
+            <form class="admin-form" id="login-form" novalidate>
+                <div class="field">
+                    <label for="login-email">Admin email</label>
+                    <input type="email" id="login-email" name="email" autocomplete="email" required
+                        placeholder="admin@techdistrict.com">
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" required
+                        placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-block" id="login-submit">Sign in</button>
+            </form>
+
+            <a href="../index.html" class="link admin-back-link">&larr; Return to storefront</a>
+        </section>
+    </main>
+
+    <!-- Protected Dashboard View -->
+    <div id="dashboard-view" hidden>
+        <header class="site-header admin-header">
+            <div class="container admin-nav">
+                <div class="admin-brand">
+                    <a href="../index.html" class="logo">Tech<span>District</span></a>
+                    <span class="admin-role-pill">Admin</span>
+                </div>
+                <div class="admin-user-actions">
+                    <a href="../index.html" class="btn btn-ghost btn-small">Storefront</a>
+                    <span class="admin-user-email" id="admin-email"></span>
+                    <button type="button" class="btn btn-small" id="logout-btn">Sign out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container admin-main">
+            <div class="admin-page-head">
+                <div>
+                    <p class="eyebrow">Inventory &amp; Catalogue</p>
+                    <h1>Product Dashboard</h1>
+                </div>
+                <button type="button" class="btn" id="add-product-btn">+ Add product</button>
+            </div>
+
+            <!-- Overview Stats -->
+            <section class="admin-stats" id="stats-grid" aria-label="Catalogue overview">
+                <article class="stat-card">
+                    <span class="stat-label">Total products</span>
+                    <strong class="stat-value" id="stat-total">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Available in stock</span>
+                    <strong class="stat-value" id="stat-available">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Out of stock / hidden</span>
+                    <strong class="stat-value stat-accent" id="stat-out">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Featured items</span>
+                    <strong class="stat-value" id="stat-featured">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-label">Updated (7 days)</span>
+                    <strong class="stat-value" id="stat-recent">0</strong>
+                </article>
+            </section>
+
+            <!-- Recently Updated Strip -->
+            <section class="admin-panel admin-recent-panel" aria-labelledby="recent-heading">
+                <div class="admin-panel-head">
+                    <h2 id="recent-heading">Recently updated products</h2>
+                </div>
+                <div class="recent-list" id="recent-list"></div>
+            </section>
+
+            <!-- Product Catalogue Toolbar & List -->
+            <section class="admin-panel" aria-labelledby="catalogue-heading">
+                <div class="admin-panel-head">
+                    <h2 id="catalogue-heading">All products</h2>
+                    <span class="result-count" id="admin-count">0 items</span>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="search" id="admin-search" placeholder="Search name, brand, category, or specs…"
+                        aria-label="Search products">
+                    <div class="admin-toolbar-filters">
+                        <select id="admin-category-filter" aria-label="Filter by category">
+                            <option value="All">All categories</option>
+                        </select>
+                        <select id="admin-status-filter" aria-label="Filter by availability">
+                            <option value="all">All statuses</option>
+                            <option value="available">Available (in stock)</option>
+                            <option value="sold-out">Sold out (&le; 5 days)</option>
+                            <option value="expired">Sold out (&gt; 5 days)</option>
+                            <option value="hidden">Hidden (unavailable)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrap" id="admin-products-wrap">
+                    <p class="admin-loading" id="admin-loading">Loading products…</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add / Edit Product Modal -->
+    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="modal-title">Add product</h2>
+                <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">✕</button>
+            </div>
+
+            <form id="product-form" class="modal-body" novalidate>
+                <div class="admin-alert" id="form-error" role="alert" hidden></div>
+
+                <div class="form-grid">
+                    <div class="field field-span-2">
+                        <label for="f-name">Product name *</label>
+                        <input type="text" id="f-name" required maxlength="160" placeholder="e.g. Dell Latitude 7420">
+                    </div>
+
+                    <div class="field">
+                        <label for="f-brand">Brand</label>
+                        <input type="text" id="f-brand" maxlength="80" list="brand-options"
+                            placeholder="e.g. Dell, HP, ASUS">
+                        <datalist id="brand-options">
+                            <option value="ASUS"></option>
+                            <option value="Dell"></option>
+                            <option value="HP"></option>
+                            <option value="Acer"></option>
+                            <option value="Lenovo"></option>
+                            <option value="Microsoft"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-category">Category *</label>
+                        <input type="text" id="f-category" required maxlength="60" list="category-options"
+                            placeholder="Laptops, Bags, Accessories">
+                        <datalist id="category-options">
+                            <option value="Laptops"></option>
+                            <option value="Bags"></option>
+                            <option value="Accessories"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-price">Price (GHS) *</label>
+                        <input type="number" id="f-price" required min="0.01" step="0.01" placeholder="5800.00">
+                    </div>
+
+                    <div class="field">
+                        <label for="f-sale-price">Sale price (GHS, optional)</label>
+                        <input type="number" id="f-sale-price" min="0.01" step="0.01" placeholder="Leave blank if none">
+                    </div>
+
+                    <div class="field">
+                        <label for="f-stock">Stock quantity *</label>
+                        <input type="number" id="f-stock" required min="0" step="1" value="1">
+                        <small class="field-hint">Setting stock to 0 marks it "Sold out" for up to 5 days.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="f-hue">Fallback hue (0–360)</label>
+                        <input type="number" id="f-hue" min="0" max="360" step="1" value="210">
+                    </div>
+
+                    <div class="field field-span-2 field-toggles">
+                        <label class="toggle-check">
+                            <input type="checkbox" id="f-available" checked>
+                            <span>Available on storefront</span>
+                        </label>
+                        <label class="toggle-check">
+                            <input type="checkbox" id="f-featured">
+                            <span>Featured product</span>
+                        </label>
+                    </div>
+
+                    <div class="field field-span-2">
+                        <label for="f-description">Description</label>
+                        <textarea id="f-description" rows="3"
+                            placeholder="Short summary shown on cards and product page…"></textarea>
+                    </div>
+                </div>
+
+                <!-- Product Image Management -->
+                <div class="form-section">
+                    <div class="form-section-head">
+                        <h3>Product images</h3>
+                        <span class="field-hint">First image is main photo. Max 5 MB each (JPEG, PNG, WebP).</span>
+                    </div>
+
+                    <div class="image-dropzone" id="image-dropzone">
+                        <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                        <p>Drop product photos here or <button type="button" class="link" id="image-browse-btn">browse
+                                files</button></p>
+                    </div>
+
+                    <div class="image-preview-grid" id="image-preview-grid"></div>
+                </div>
+
+                <!-- Specifications Editor -->
+                <div class="form-section">
+                    <div class="form-section-head">
+                        <h3>Specifications</h3>
+                        <button type="button" class="btn btn-ghost btn-small" id="add-spec-btn">+ Add spec</button>
+                    </div>
+                    <div class="specs-editor" id="specs-editor"></div>
+                </div>
+
+                <div class="modal-foot">
+                    <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+                    <button type="submit" class="btn" id="save-product-btn">Save product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-backdrop" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-title" hidden>
+        <div class="modal-card modal-card-sm">
+            <div class="modal-head">
+                <h2 id="delete-title">Delete product</h2>
+                <button type="button" class="icon-btn" id="delete-close" aria-label="Close confirmation">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-message">Are you sure you want to delete this product?</p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-ghost" id="delete-cancel">Cancel</button>
+                <button type="button" class="btn admin-btn-danger" id="delete-confirm">Delete product</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="replace-image-input" accept="image/jpeg,image/png,image/webp" hidden>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="../supabase-config.js"></script>
+    <script src="../supabase-client.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

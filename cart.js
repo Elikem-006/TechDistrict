@@ -417,7 +417,8 @@ window.addEventListener("storage", e => {
     if (e.key === CART_KEY) renderCart();
 });
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await (window.TD_PRODUCTS_READY || Promise.resolve());
     const toggle = document.querySelector(".nav-toggle");
     if (toggle && !toggle.hasAttribute("aria-expanded")) {
         toggle.setAttribute("aria-expanded", "false");

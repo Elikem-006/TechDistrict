@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await (window.TD_PRODUCTS_READY || Promise.resolve());
     const grid = document.getElementById("product-grid");
     const search = document.getElementById("search");
     const sort = document.getElementById("sort");

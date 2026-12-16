@@ -1,7 +1,7 @@
 // TechDistrict product catalogue.
 // To put a product on sale, add a salePrice (lower than `price`).
 
-const PRODUCTS = [
+let PRODUCTS = [
     {
         id: 1,
         name: "ASUS TUF GAMING A17",
@@ -396,7 +396,7 @@ const PRODUCTS = [
 ];
 
 // Make the list of categories automatically from the products.
-const CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
+let CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
 
 // Turns a number into money text, e.g. 9000 becomes "GHS 9000.00".
 function formatPrice(n) {
