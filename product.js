@@ -1,17 +1,50 @@
 // Product page: product.html?id=3 shows one product in large size with multi-angle gallery.
 
+
 function specsHTML(p) {
     if (!p.specs) return "";
-    const rows = Object.entries(p.specs)
-        .filter(([, value]) => value && String(value).trim().toLowerCase() !== "null")
+
+    const preferredOrder = [
+        "Processor",
+        "Memory",
+        "Storage",
+        "Display",
+        "Graphics",
+        "Keyboard",
+        "Wireless",
+        "Battery",
+        "Audio & Speakers",
+        "Camera",
+        "Extras",
+        "Charger",
+        "Condition"
+    ];
+
+    const entries = Object.entries(p.specs)
+        .filter(([, value]) =>
+            value && String(value).trim().toLowerCase() !== "null"
+        );
+
+    const orderedEntries = [
+        ...preferredOrder
+            .map(label => entries.find(([key]) => key === label))
+            .filter(Boolean),
+
+        ...entries.filter(([label]) => !preferredOrder.includes(label))
+    ];
+
+    const rows = orderedEntries
         .map(([label, value]) =>
             `<tr><th scope="row">${label}</th><td>${value}</td></tr>`
         ).join("");
+
     if (!rows) return "";
+
     return `
         <h2 class="specs-title">Specifications</h2>
         <table class="specs"><tbody>${rows}</tbody></table>`;
 }
+
 
 function galleryHTML(p) {
     const galleryImages = Array.isArray(p.images) && p.images.length > 0
