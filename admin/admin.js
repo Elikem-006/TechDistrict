@@ -1094,7 +1094,7 @@
      const STANDARD_SPEC_TITLES = [
         "Processor",
         "Generation",
-        "Memory (RAM)",
+        "Memory",
         "Storage",
         "Display",
         "Graphics",
@@ -1103,14 +1103,14 @@
         "Battery",
         "Audio & Speakers",
         "Ports",
-        "Camera / Extras",
+        "Extras",
         "Charger",
         "Condition"
     ];
 
     const SPEC_TITLE_ALIASES = {
-        "Memory (RAM)": ["Memory", "RAM"],
-        "Camera / Extras": ["Camera"]
+        "Memory": ["Memory (RAM)", "RAM"],
+        "Extras": ["Camera", "Camera / Extras"]
     };
 
     function renderSpecs(specs) {
