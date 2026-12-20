@@ -22,7 +22,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
 
     function renderHomeProducts() {
-        const updated = PRODUCTS.filter(p => p.featured).slice(0, 4);
+        const updated = PRODUCTS
+                .filter(p => p.featured)
+                .sort((a, b) => b.id - a.id)
+                .slice(0, 4);
         featured.innerHTML = updated.length
             ? updated.map(productCard).join("")
             : catalogueStatusMarkup();
