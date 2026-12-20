@@ -15,6 +15,7 @@ function specsHTML(p) {
         "Wireless",
         "Battery",
         "Audio & Speakers",
+        "Ports",
         "Camera",
         "Extras",
         "Charger",
