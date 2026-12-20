@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     "use strict";
 
     const CONFIG = window.TECHDISTRICT_SUPABASE;
@@ -1091,38 +1091,115 @@
         }
     }
 
+     const STANDARD_SPEC_TITLES = [
+        "Processor",
+        "Generation",
+        "Memory (RAM)",
+        "Storage",
+        "Display",
+        "Graphics",
+        "Keyboard",
+        "Wireless",
+        "Battery",
+        "Audio & Speakers",
+        "Ports",
+        "Camera / Extras",
+        "Charger",
+        "Condition"
+    ];
+
+    const SPEC_TITLE_ALIASES = {
+        "Memory (RAM)": ["Memory", "RAM"],
+        "Camera / Extras": ["Camera"]
+    };
+
     function renderSpecs(specs) {
         const editor = $("specs-editor");
         editor.innerHTML = "";
 
         const entries = Object.entries(specs || {});
-        if (!entries.length) {
-            addSpecRow();
-            return;
-        }
+        const usedKeys = new Set();
 
-        entries.forEach(([key, value]) => addSpecRow(key, value));
+        // Always render the standard specifications in the agreed order.
+        STANDARD_SPEC_TITLES.forEach(title => {
+            const possibleKeys = [title, ...(SPEC_TITLE_ALIASES[title] || [])];
+
+            const matchingEntry = entries.find(([key]) =>
+                possibleKeys.includes(key) && !usedKeys.has(key)
+            );
+
+            let value = "";
+
+            if (matchingEntry) {
+                usedKeys.add(matchingEntry[0]);
+                value = matchingEntry[1];
+            }
+
+            addSpecRow(title, value, true);
+        });
+
+        // Preserve all existing custom specifications after the standard ones.
+        entries.forEach(([key, value]) => {
+            if (!usedKeys.has(key)) {
+                addSpecRow(key, value);
+            }
+        });
     }
 
-    function addSpecRow(key = "", value = "") {
+    function addSpecRow(key = "", value = "", isStandard = false) {
         const row = document.createElement("div");
         row.className = "spec-row";
+
+        if (isStandard) {
+            row.dataset.standard = "true";
+        }
+
         row.innerHTML = `
-            <input type="text" class="spec-key" list="spec-title-options" placeholder="Specification (or type a custom title)" maxlength="80" value="${escapeHTML(key)}">
-            <input type="text" class="spec-value" placeholder="Value (e.g. 16GB)" maxlength="160" value="${escapeHTML(value)}">
-            <button type="button" class="btn btn-ghost btn-small spec-remove" aria-label="Remove specification">×</button>
+            <input
+                type="text"
+                class="spec-key"
+                list="spec-title-options"
+                placeholder="Specification (or type a custom title)"
+                maxlength="80"
+                value="${escapeHTML(key)}"
+                ${isStandard ? "readonly" : ""}
+            >
+            <input
+                type="text"
+                class="spec-value"
+                placeholder="Value (e.g. 16GB)"
+                maxlength="160"
+                value="${escapeHTML(value)}"
+            >
+            <button
+                type="button"
+                class="btn btn-ghost btn-small spec-remove"
+                aria-label="Remove specification"
+                ${isStandard ? "disabled" : ""}
+            >×</button>
         `;
+
         $("specs-editor").appendChild(row);
     }
 
     function collectSpecs() {
         const specs = {};
+        const seenTitles = new Set();
 
         document.querySelectorAll(".spec-row").forEach(row => {
             const key = row.querySelector(".spec-key").value.trim();
             const value = row.querySelector(".spec-value").value.trim();
 
-            if (key && value) specs[key] = value;
+            if (!key || !value) return;
+
+            const normalizedKey = key.toLowerCase();
+
+            if (seenTitles.has(normalizedKey)) {
+                return;
+            }
+
+            seenTitles.add(normalizedKey);
+            specs[key] = value;
         });
 
         return specs;
