@@ -1272,7 +1272,7 @@
                 is_available: $("f-available").checked,
                 featured: $("f-featured").checked,
                 description: $("f-description").value.trim(),
-                specs: collectSpecs(),
+                specs,
                 images,
                 image: images[0] || null,
                 updated_at: new Date().toISOString()
