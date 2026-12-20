@@ -1231,6 +1231,18 @@
             showAlert("form-error", "Stock quantity must be a whole number of zero or more.");
             return;
         }
+        
+                const specs = collectSpecs();
+
+        const specRows = [...document.querySelectorAll(".spec-row")];
+        const enteredTitles = specRows
+            .map(row => row.querySelector(".spec-key").value.trim().toLowerCase())
+            .filter(Boolean);
+
+        if (new Set(enteredTitles).size !== enteredTitles.length) {
+            showAlert("form-error", "Each specification title must be unique. Please remove duplicate titles.");
+            return;
+        }
 
         if (state.images.length + state.newFiles.length > MAX_IMAGES) {
             showAlert("form-error", `You can add a maximum of ${MAX_IMAGES} images.`);
