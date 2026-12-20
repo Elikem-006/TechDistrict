@@ -67,6 +67,22 @@
     font-weight: 500;
 }
 
+.admin-feedback {
+    padding: .75rem .9rem;
+    border-radius: 10px;
+    background: var(--tint);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.admin-feedback.is-error {
+    background: var(--tint-strong);
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+}
+
 /*-----Admin Header-----*/
 .admin-nav {
     display: flex;
@@ -239,6 +255,7 @@
 .admin-toolbar input,
 .admin-toolbar select {
     width: 100%;
+    min-width: 0;
     min-height: 44px;
     padding: .55rem .95rem;
     font: inherit;
@@ -262,7 +279,214 @@
     gap: .65rem;
 }
 
+.stock-threshold-control {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.stock-threshold-control input {
+    width: 5.5rem;
+    min-height: 40px;
+    padding: .4rem .55rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.stock-threshold-control input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.threshold-error {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.order-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin-bottom: 1rem;
+}
+
+.order-stats .stat-card {
+    min-width: 0;
+    padding: .75rem;
+}
+
+.order-stats .stat-value {
+    font-size: 1.35rem;
+}
+
+.order-toolbar {
+    display: grid;
+    gap: .6rem;
+    margin-bottom: 1rem;
+}
+
+.order-view-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 1rem;
+}
+
+.order-view-controls .btn {
+    min-height: var(--touch-min, 44px);
+}
+
+.order-toolbar input,
+.order-toolbar select,
+.order-status-editor select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: .55rem .85rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.order-list {
+    display: grid;
+    gap: .65rem;
+    min-width: 0;
+}
+
+.order-card {
+    display: grid;
+    gap: .65rem;
+    min-width: 0;
+    padding: .85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.order-card-head,
+.order-card-meta,
+.order-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.order-card-head strong {
+    overflow-wrap: anywhere;
+}
+
+.order-card-meta,
+.order-card small {
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.order-status-pill {
+    display: inline-flex;
+    padding: .2rem .55rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--tint);
+    color: var(--text);
+    font-size: .75rem;
+    font-weight: 650;
+}
+
+.order-status-pill.is-cancelled,
+.order-status-pill.is-overdue {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    background: var(--tint-strong);
+}
+
+.order-detail-section {
+    display: grid;
+    gap: .45rem;
+    min-width: 0;
+}
+
+.order-detail-section h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.order-detail-section p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+}
+
+.order-items-table th,
+.order-items-table td {
+    padding: .5rem .35rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.order-items-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.order-items-table td:last-child,
+.order-items-table th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.order-modal-card .modal-body {
+    max-height: 45vh;
+}
+
+.order-status-editor {
+    padding: 0 1.25rem 1rem;
+}
+
+.order-status-editor .admin-alert {
+    grid-column: 1 / -1;
+}
+
+.order-modal-card .modal-foot {
+    position: static;
+    margin: 0;
+}
+
+@media (max-width: 899px) {
+    .admin-toolbar select {
+        padding-right: 2.75rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23666666' stroke-width='2'%3E%3Cpath d='m5 7 5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right .95rem center;
+        background-size: 16px 16px;
+        appearance: none;
+        -webkit-appearance: none;
+        box-shadow: 0 2px 6px rgba(17, 17, 17, .04);
+    }
+}
+
 /*-----Product List / Table-----*/
+.admin-table-wrap {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 .admin-loading {
     color: var(--muted);
     text-align: center;
@@ -270,9 +494,58 @@
     margin: 0;
 }
 
+.admin-stats.is-loading .stat-value {
+    width: 4ch;
+    min-height: 1.2em;
+    border-radius: var(--radius-sm, 8px);
+    color: transparent;
+    background: var(--alt);
+}
+
+.admin-loading-cards {
+    display: grid;
+    gap: .85rem;
+    padding: .85rem;
+}
+
+.admin-loading-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: .75rem;
+    padding: .9rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.admin-loading-thumb {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+}
+
+.admin-loading-card .skeleton-line,
+.admin-loading-table .skeleton-line,
+.recent-list .skeleton-line {
+    display: block;
+}
+
+.admin-loading-copy {
+    min-width: 0;
+}
+
+.admin-loading-card > .skeleton-line {
+    grid-column: 1 / -1;
+}
+
+.admin-loading-table {
+    display: none;
+}
+
 .admin-mobile-list {
     display: grid;
     gap: .85rem;
+    min-width: 0;
 }
 
 .admin-item-card {
@@ -281,6 +554,7 @@
     padding: .9rem;
     display: grid;
     gap: .75rem;
+    min-width: 0;
 }
 
 .admin-item-top {
@@ -327,6 +601,19 @@
 .admin-item-sub {
     font-size: .82rem;
     color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.stock-count {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stock-count.is-low,
+.status-low-stock {
+    color: var(--accent-dark);
+    border-color: var(--accent-dark);
+    background: var(--tint-strong);
 }
 
 .admin-badges {
@@ -561,6 +848,36 @@
     gap: .5rem;
 }
 
+.form-section>summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.form-section>summary::-webkit-details-marker {
+    display: none;
+}
+
+.form-section>summary::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    flex: 0 0 auto;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-.12rem) rotate(45deg);
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.form-section[open]>summary::after {
+    transform: translateY(.1rem) rotate(225deg);
+}
+
+.form-section>summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
 .form-section-head h3 {
     margin: 0;
     font-size: 1.05rem;
@@ -585,6 +902,23 @@
     margin: 0;
     font-size: .92rem;
     color: var(--muted);
+}
+
+.image-upload-status {
+    display: grid;
+    gap: .4rem;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+.image-upload-status[hidden] {
+    display: none;
+}
+
+.image-upload-status progress {
+    width: 100%;
+    height: 10px;
+    accent-color: var(--accent);
 }
 
 .image-preview-grid {
@@ -663,6 +997,16 @@
     color: var(--accent-dark);
 }
 
+.image-preview-card,
+.image-preview-media,
+.image-preview-media img {
+    min-width: 0;
+}
+
+.image-preview-media {
+    overflow: hidden;
+}
+
 /*-----Specs Editor-----*/
 .specs-editor {
     display: grid;
@@ -699,7 +1043,15 @@
     }
 
     .admin-toolbar-filters {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .order-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .order-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .form-grid {
@@ -726,7 +1078,7 @@
         align-items: center;
     }
 
-    .admin-toolbar input {
+    .admin-toolbar > input {
         flex: 1.4;
     }
 
@@ -735,11 +1087,225 @@
         min-width: 340px;
     }
 
+    .order-stats {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .order-toolbar {
+        grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+    }
+
+    .stock-threshold-control {
+        flex: 0 0 auto;
+    }
+
     .admin-mobile-list {
         display: none;
     }
 
     .admin-table {
         display: table;
+    }
+
+    .admin-loading-cards {
+        display: none;
+    }
+
+    .admin-loading-table {
+        display: table;
+    }
+}
+
+/*=====================================================================
+   PHASE 1: ADMIN DESIGN FOUNDATION (additive layer)
+   Builds on the tokens added at the end of ../style.css (spacing, glass,
+   motion). Same rule as there: deleting this block restores the old look.
+=====================================================================*/
+
+/* a soft brand glow behind the dashboard, so the glass header and cards have something to sit on */
+.admin-body {
+    background:
+        radial-gradient(60% 35% at 100% 0%, var(--glow), transparent 70%),
+        radial-gradient(45% 30% at 0% 12%, var(--tint-strong), transparent 70%),
+        var(--tint);
+}
+
+/* the header is a .site-header, so it already picks up the glass treatment from style.css */
+.admin-header {
+    border-bottom-color: var(--glass-border);
+}
+
+/*-----Cards and panels-----*/
+.stat-card,
+.admin-panel {
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.admin-panel {
+    border-radius: var(--radius-lg);
+}
+
+.stat-card {
+    background: linear-gradient(180deg, var(--surface), var(--tint));
+}
+
+.admin-item-card {
+    background: var(--surface);
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-soft);
+}
+
+/*-----Modals: glass header and footer so the form scrolls underneath them-----*/
+.modal-backdrop {
+    background: rgba(17, 17, 17, .5);
+}
+
+.modal-card {
+    border-color: var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lift);
+}
+
+.modal-head,
+.modal-foot {
+    background: var(--glass-bg-strong);
+    border-color: var(--glass-border);
+}
+
+.modal-foot {
+    /* clear of the phone home bar */
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* The footer is the last thing inside the scrolling form, so on a long product form
+   Save was only reachable after scrolling to the very bottom. Pinning it keeps the
+   primary action in reach. The negative margins let it span the full card width. */
+.modal-body>.modal-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-inline: -1.25rem;
+}
+
+#product-modal .btn {
+    min-height: 40px;
+    padding: .48rem .95rem;
+}
+
+#product-modal .btn-small {
+    min-height: 36px;
+    padding: .35rem .75rem;
+    font-size: .86rem;
+}
+
+#product-modal .icon-btn {
+    width: 40px;
+    height: 40px;
+}
+
+#specs-section>#add-spec-btn {
+    justify-self: start;
+}
+
+@media (pointer: coarse) {
+    #product-modal .btn {
+        min-height: var(--touch-min);
+    }
+
+    #product-modal .btn-small {
+        min-height: var(--touch-min);
+    }
+
+    #product-modal .icon-btn {
+        min-width: var(--touch-min);
+        min-height: var(--touch-min);
+    }
+}
+
+/* a sticky element can't leave its container's content box, so the form's own bottom
+   padding has to go or a small gap shows under the footer at the end of the scroll */
+.modal-body:has(> .modal-foot) {
+    padding-bottom: 0;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .modal-backdrop {
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-head,
+    .modal-foot {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+}
+
+/*-----Controls (Fitts)-----
+   Form inputs were 40px tall, a bit tight for a phone held in one hand. */
+.field input,
+.field select {
+    min-height: var(--touch-min);
+}
+
+.toggle-check {
+    min-height: var(--touch-min);
+}
+
+.image-mini-btn {
+    min-height: 34px;
+}
+
+@media (pointer: coarse) {
+
+    .image-mini-btn {
+        min-height: var(--touch-min);
+    }
+
+    .admin-item-actions .btn {
+        min-height: var(--touch-min);
+    }
+
+    .toggle-check input {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+/*-----Accessibility fallbacks-----*/
+@media (prefers-reduced-transparency: reduce) {
+
+    .modal-head,
+    .modal-foot {
+        background: var(--surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .modal-backdrop {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(17, 17, 17, .65);
+    }
+}
+
+@media (forced-colors: active) {
+
+    .modal-card,
+    .stat-card,
+    .admin-panel {
+        border: 1px solid CanvasText;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
     }
 }

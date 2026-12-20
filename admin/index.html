@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
     <title>Admin Dashboard | TechDistrict</title>
     <link rel="icon" type="image/png" href="../favicon.png">
@@ -64,6 +64,7 @@
                 </div>
                 <button type="button" class="btn" id="add-product-btn">+ Add product</button>
             </div>
+            <div class="admin-feedback" id="admin-feedback" role="status" aria-live="polite" hidden></div>
 
             <!-- Overview Stats -->
             <section class="admin-stats" id="stats-grid" aria-label="Catalogue overview">
@@ -97,6 +98,54 @@
                 <div class="recent-list" id="recent-list"></div>
             </section>
 
+            <section class="admin-panel" aria-labelledby="orders-heading">
+                <div class="admin-panel-head">
+                    <h2 id="orders-heading">Orders</h2>
+                    <span class="result-count" id="orders-count">0 orders</span>
+                </div>
+                <div class="order-view-controls" role="group" aria-label="Order views">
+                    <button type="button" class="btn btn-small" id="active-orders-view" aria-pressed="true">Active orders</button>
+                    <button type="button" class="btn btn-ghost btn-small" id="archived-orders-view" aria-pressed="false">Archived orders <span id="archived-orders-count">0</span></button>
+                    <button type="button" class="btn btn-ghost btn-small" id="archive-eligible-btn">Archive completed and cancelled</button>
+                </div>
+                <div class="order-stats" id="order-stats" aria-label="Order summary">
+                    <article class="stat-card"><span class="stat-label">Total orders</span><strong class="stat-value" id="order-stat-total">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Pending</span><strong class="stat-value" id="order-stat-pending">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Confirmed</span><strong class="stat-value" id="order-stat-confirmed">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Completed</span><strong class="stat-value" id="order-stat-completed">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Cancelled</span><strong class="stat-value" id="order-stat-cancelled">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Unpaid</span><strong class="stat-value" id="order-stat-unpaid">0</strong></article>
+                    <article class="stat-card"><span class="stat-label">Paid</span><strong class="stat-value" id="order-stat-paid">0</strong></article>
+                </div>
+                <div class="order-toolbar" id="order-toolbar">
+                    <input type="search" id="order-search" aria-label="Search orders" placeholder="Search order ID, customer or phone">
+                    <select id="order-status-filter" aria-label="Filter by order status">
+                        <option value="all">All order statuses</option><option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option><option value="processing">Processing</option>
+                        <option value="ready_for_delivery">Ready for delivery</option><option value="ready_for_collection">Ready for pickup</option>
+                        <option value="completed">Completed</option><option value="cancelled">Cancelled</option>
+                    </select>
+                    <select id="order-payment-filter" aria-label="Filter by payment status">
+                        <option value="all">All payment statuses</option><option value="unpaid">Unpaid</option>
+                        <option value="pending_payment">Pending payment</option><option value="paid">Paid</option>
+                        <option value="failed">Failed</option><option value="refunded">Refunded</option>
+                    </select>
+                    <select id="order-fulfilment-filter" aria-label="Filter by fulfilment method">
+                        <option value="all">All fulfilment methods</option><option value="delivery">Delivery</option>
+                        <option value="collection">Pickup</option>
+                    </select>
+                </div>
+                <div class="order-list" id="admin-orders-wrap" aria-live="polite" aria-busy="false">
+                    <p class="admin-loading">Orders will appear here.</p>
+                </div>
+                <div id="archived-order-tools" hidden>
+                    <div class="order-toolbar">
+                        <input type="search" id="archived-order-search" aria-label="Search archived orders" placeholder="Search archived order ID, customer or phone">
+                    </div>
+                    <div class="order-list" id="archived-orders-wrap" aria-live="polite" aria-busy="false"></div>
+                </div>
+            </section>
+
             <!-- Product Catalogue Toolbar & List -->
             <section class="admin-panel" aria-labelledby="catalogue-heading">
                 <div class="admin-panel-head">
@@ -119,6 +168,12 @@
                             <option value="hidden">Hidden (unavailable)</option>
                         </select>
                     </div>
+                    <label class="stock-threshold-control" for="low-stock-threshold">
+                        Low-stock alert at
+                        <input type="number" id="low-stock-threshold" min="0" max="9999" step="1" value="3">
+                        units
+                    </label>
+                    <p class="admin-alert threshold-error" id="threshold-error" role="alert" hidden></p>
                 </div>
 
                 <div class="admin-table-wrap" id="admin-products-wrap">
@@ -170,6 +225,14 @@
                         </datalist>
                     </div>
 
+                    <div class="field field-span-2">
+                        <label for="f-pickup-location">Pickup location *</label>
+                        <select id="f-pickup-location" required>
+                            <option value="Farmers' Haus, North Legon">Farmers' Haus, North Legon</option>
+                            <option value="Accra, Circle">Accra, Circle</option>
+                        </select>
+                    </div>
+
                     <div class="field">
                         <label for="f-price">Price (GHS) *</label>
                         <input type="number" id="f-price" required min="0.01" step="0.01" placeholder="5800.00">
@@ -210,11 +273,11 @@
                 </div>
 
                 <!-- Product Image Management -->
-                <div class="form-section">
-                    <div class="form-section-head">
+                <details class="form-section" id="image-section">
+                    <summary class="form-section-head">
                         <h3>Product images</h3>
                         <span class="field-hint">First image is main photo. Max 5 MB each (JPEG, PNG, WebP).</span>
-                    </div>
+                    </summary>
 
                     <div class="image-dropzone" id="image-dropzone">
                         <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -222,17 +285,33 @@
                                 files</button></p>
                     </div>
 
+                    <div class="image-upload-status" id="image-upload-status" role="status" aria-live="polite" hidden>
+                        <span id="image-upload-label">Preparing image upload…</span>
+                        <progress id="image-upload-progress" max="100" value="0"></progress>
+                    </div>
                     <div class="image-preview-grid" id="image-preview-grid"></div>
-                </div>
+                </details>
 
                 <!-- Specifications Editor -->
-                <div class="form-section">
-                    <div class="form-section-head">
+                <details class="form-section" id="specs-section">
+                    <summary class="form-section-head">
                         <h3>Specifications</h3>
-                        <button type="button" class="btn btn-ghost btn-small" id="add-spec-btn">+ Add spec</button>
-                    </div>
+                    </summary>
+                    <datalist id="spec-title-options">
+                        <option value="Processor"></option><option value="Generation"></option>
+                        <option value="Memory"></option><option value="Storage"></option>
+                        <option value="Display"></option><option value="Graphics"></option>
+                        <option value="Keyboard"></option><option value="Battery"></option>
+                        <option value="Audio &amp; Speakers"></option><option value="Camera"></option>
+                        <option value="Charger"></option><option value="Body"></option>
+                        <option value="Cores"></option><option value="Ports"></option>
+                        <option value="Security"></option><option value="Turbo speed"></option>
+                        <option value="Connectivity"></option><option value="Wireless"></option>
+                        <option value="Extras"></option><option value="Condition"></option>
+                    </datalist>
                     <div class="specs-editor" id="specs-editor"></div>
-                </div>
+                    <button type="button" class="btn btn-ghost btn-small" id="add-spec-btn">+ Add spec</button>
+                </details>
 
                 <div class="modal-foot">
                     <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
@@ -255,6 +334,37 @@
             <div class="modal-foot">
                 <button type="button" class="btn btn-ghost" id="delete-cancel">Cancel</button>
                 <button type="button" class="btn admin-btn-danger" id="delete-confirm">Delete product</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title" hidden>
+        <div class="modal-card order-modal-card">
+            <div class="modal-head">
+                <h2 id="order-modal-title">Order details</h2>
+                <button type="button" class="icon-btn" id="order-modal-close" aria-label="Close order details">×</button>
+            </div>
+            <div class="modal-body" id="order-detail-body"></div>
+            <div class="form-grid order-status-editor">
+                <div class="field"><label for="order-status-edit">Order status</label>
+                    <select id="order-status-edit">
+                        <option value="pending">Pending</option><option value="confirmed">Confirmed</option>
+                        <option value="processing">Processing</option><option value="ready_for_delivery">Ready for delivery</option>
+                        <option value="ready_for_collection">Ready for pickup</option><option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="field"><label for="order-payment-edit">Payment status</label>
+                    <select id="order-payment-edit">
+                        <option value="unpaid">Unpaid</option><option value="pending_payment">Pending payment</option>
+                        <option value="paid">Paid</option><option value="failed">Failed</option><option value="refunded">Refunded</option>
+                    </select>
+                </div>
+                <div class="admin-alert" id="order-edit-error" role="alert" hidden></div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-ghost" id="order-modal-cancel">Close</button>
+                <button type="button" class="btn" id="order-save-btn">Save order status</button>
             </div>
         </div>
     </div>

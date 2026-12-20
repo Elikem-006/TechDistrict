@@ -249,6 +249,16 @@ h2 {
     transition: background .15s, border-color .15s, color .15s;
 }
 
+.nav-toggle .icon-swap {
+    width: 21px;
+    height: 21px;
+}
+
+.nav-toggle .icon-swap svg {
+    width: 21px;
+    height: 21px;
+}
+
 .nav-toggle:hover {
     background: var(--tint);
     border-color: var(--text);
@@ -435,6 +445,7 @@ h2 {
 }
 
 @keyframes float {
+
     0%,
     100% {
         transform: translateY(0);
@@ -517,7 +528,7 @@ h2 {
     margin-bottom: .35rem;
 }
 
-.page-head + .section {
+.page-head+.section {
     background: linear-gradient(180deg, var(--tint), var(--bg) 40%, var(--tint));
 }
 
@@ -660,6 +671,24 @@ h2 {
     gap: .65rem;
     padding-top: .75rem;
     border-top: 1px solid var(--border);
+}
+
+.card-price-stock {
+    display: grid;
+    gap: .25rem;
+    min-width: 0;
+}
+
+.stock-availability {
+    display: block;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.stock-availability.is-low {
+    color: var(--accent-dark);
 }
 
 .price-wrap {
@@ -938,7 +967,17 @@ h2 {
     opacity: 0;
     transform: translateY(-6px);
     pointer-events: none;
+    max-height: min(18rem, calc(100vh - 6rem));
+    max-height: min(18rem, calc(100dvh - 6rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+
+.td-select.open-up .td-select-menu {
+    top: auto;
+    bottom: calc(100% + .45rem);
+    transform: translateY(6px);
 }
 
 .td-select.open .td-select-menu {
@@ -1024,6 +1063,7 @@ h2 {
     box-shadow: var(--shadow);
     background: var(--surface);
     border: 1px solid var(--border);
+    touch-action: pan-y;
 }
 
 .product-media img {
@@ -1070,6 +1110,68 @@ h2 {
     object-fit: cover;
 }
 
+.gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+}
+
+.gallery-arrow {
+    width: var(--touch-min, 44px);
+    height: var(--touch-min, 44px);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+.gallery-dots {
+    display: flex;
+    align-items: center;
+}
+
+.gallery-dot {
+    position: relative;
+    width: var(--touch-min, 44px);
+    height: var(--touch-min, 44px);
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.gallery-dot::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    background: var(--border);
+}
+
+.gallery-dot.active::before {
+    background: var(--accent);
+    transform: scale(1.2);
+}
+
+.product-skeleton-media {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+}
+
+.product-skeleton-info {
+    min-width: 0;
+    padding-top: .5rem;
+}
+
+.product-skeleton-info .skeleton-line {
+    height: 1rem;
+    margin-block: 1rem;
+}
+
 .product-info {
     min-width: 0;
 }
@@ -1092,6 +1194,11 @@ h2 {
     font-size: 1.5rem;
 }
 
+.product-info > .stock-availability {
+    margin: -.55rem 0 1rem;
+    font-size: .9rem;
+}
+
 .product-desc {
     color: var(--muted);
     font-size: 1.02rem;
@@ -1112,6 +1219,10 @@ h2 {
 .specs-title {
     margin: 2rem 0 .75rem;
     font-size: 1.2rem;
+}
+
+.product-specs-disclosure>.specs-title {
+    margin-bottom: .75rem;
 }
 
 .specs {
@@ -1465,7 +1576,7 @@ h2 {
 }
 
 .cart-foot {
-    padding: 1rem 1.25rem 1.25rem;
+    padding: 1rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--border);
     background: var(--surface);
 }
@@ -1494,6 +1605,238 @@ h2 {
     align-items: baseline;
     font-size: 1.1rem;
     margin-bottom: .9rem;
+}
+
+.checkout-dialog {
+    width: min(640px, calc(100vw - 1rem));
+    max-width: none;
+    max-height: calc(100dvh - 1rem);
+    padding: 0;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--glass-border, var(--border));
+    border-radius: var(--radius-lg, var(--radius));
+    box-shadow: var(--shadow-lift, var(--shadow));
+}
+
+.checkout-dialog::backdrop {
+    background: rgba(17, 17, 17, .56);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.checkout-dialog-card {
+    max-height: calc(100dvh - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.checkout-dialog [hidden] {
+    display: none !important;
+}
+
+.checkout-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--glass-border, var(--border));
+    background: var(--glass-bg-strong, var(--surface));
+}
+
+.checkout-dialog-head .eyebrow {
+    margin: 0 0 .25rem;
+}
+
+.checkout-dialog-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.checkout-form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+.checkout-fulfilment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.checkout-fulfilment legend {
+    width: 100%;
+    margin-bottom: .55rem;
+    font-weight: 700;
+}
+
+.checkout-fulfilment label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: .5rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+.checkout-fulfilment label:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--tint-strong);
+}
+
+.checkout-fulfilment input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.checkout-field-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+}
+
+.checkout-field {
+    display: grid;
+    align-content: start;
+    gap: .35rem;
+    min-width: 0;
+}
+
+.checkout-field label {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.checkout-field label span {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: .65rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: .95rem;
+}
+
+.checkout-field textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+}
+
+.checkout-field [aria-invalid="true"] {
+    border-color: var(--accent-dark);
+    box-shadow: 0 0 0 2px var(--glow);
+}
+
+.checkout-field small {
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.4;
+}
+
+.checkout-collection-details {
+    padding: .85rem 1rem;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    background: var(--tint);
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.checkout-collection-details p {
+    margin: 0;
+}
+
+.checkout-collection-details p+p {
+    margin-top: .35rem;
+}
+
+.checkout-error {
+    padding: .7rem .85rem;
+    border: 1px solid var(--accent-dark);
+    border-radius: 10px;
+    background: var(--tint-strong);
+    color: var(--accent-dark);
+    font-size: .9rem;
+}
+
+.checkout-order-reference {
+    padding: .7rem .85rem;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--text);
+    font-size: .9rem;
+    line-height: 1.45;
+}
+
+.checkout-order-reference[hidden] {
+    display: none;
+}
+
+.checkout-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .65rem;
+    padding-top: .85rem;
+    border-top: 1px solid var(--border);
+}
+
+.checkout-dialog-actions .btn {
+    min-height: 44px;
+}
+
+@media (min-width: 560px) {
+    .checkout-field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .checkout-field-span {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 420px) {
+    .checkout-dialog-head,
+    .checkout-form {
+        padding-inline: .9rem;
+    }
+
+    .checkout-dialog-actions {
+        flex-direction: column-reverse;
+    }
+
+    .checkout-dialog-actions .btn {
+        width: 100%;
+    }
 }
 
 /*-----Fixed Toast Notification System (Black Theme, Existing Brand Palette Only)-----*/
@@ -1829,6 +2172,7 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -1839,5 +2183,628 @@ h2 {
 }
 
 /* Out-of-stock badge: same shape as the Sale badge, black instead of orange */
-.sale-tag.stock-tag { background: #111; }
-.btn[disabled], .btn:disabled { opacity: .55; cursor: not-allowed; pointer-events: none; }
+.sale-tag.stock-tag {
+    background: #111;
+}
+
+.btn[disabled],
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/*=====================================================================
+   PHASE 1: DESIGN FOUNDATION (additive layer)
+   Brand colours, logo treatment and the :root colour tokens above are
+   not touched. Everything below builds on them, so deleting this whole
+   block takes the site back to how it looked before.
+=====================================================================*/
+
+/*-----1. Shared tokens-----*/
+:root {
+    /* spacing scale, so new components stop inventing their own gaps */
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+
+    --radius-sm: 8px;
+    --radius-lg: 18px;
+
+    /* smallest comfortable tap/click target */
+    --touch-min: 44px;
+
+    /* motion */
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --dur-fast: .15s;
+    --dur-med: .26s;
+    --dur-slow: .42s;
+
+    /* glass surfaces: white and near-black only, so they stay on brand */
+    --glass-bg: rgba(255, 255, 255, .9);
+    --glass-bg-strong: rgba(255, 255, 255, .94);
+    --glass-border: rgba(17, 17, 17, .08);
+    --glass-blur: blur(14px) saturate(150%);
+
+    --shadow-soft: 0 2px 10px rgba(17, 17, 17, .05);
+    --shadow-lift: 0 16px 36px -14px rgba(17, 17, 17, .28);
+}
+
+/* anchor links (#featured, #about) were landing underneath the sticky header */
+html {
+    scroll-padding-top: 5rem;
+}
+
+h1,
+h2 {
+    text-wrap: balance;
+}
+
+/*-----2. Glass surfaces-----
+   Only where something floats over content: header, sticky purchase bar,
+   dropdown menu, filter panel and the overlay behind modals/drawers.
+   Each one has a solid fallback first, blur is layered on top only when
+   the browser supports it. Opacity stays high so text is always readable. */
+.site-header {
+    background: var(--glass-bg-strong);
+    border-bottom-color: var(--glass-border);
+    box-shadow: 0 6px 20px -18px rgba(17, 17, 17, .35);
+}
+
+.product-sticky-bar {
+    background: var(--glass-bg-strong);
+    border-top-color: var(--glass-border);
+    /* keeps the button clear of the iPhone home bar (needs viewport-fit=cover, see report) */
+    padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.td-select-menu {
+    background: var(--glass-bg-strong);
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-lift);
+}
+
+.toolbar {
+    /* backdrop-filter makes its own stacking context, so it needs a z-index or the
+       sort dropdown would slip underneath the product cards below it */
+    position: relative;
+    z-index: 5;
+    padding: var(--space-3);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+/* small "good to know" panels read better as soft cards than loose grey text */
+.product-delivery-note {
+    padding: .65rem .85rem;
+    background: var(--tint);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .site-header {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .product-sticky-bar {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .td-select-menu {
+        /* nearly opaque on purpose: product photos behind a menu made the options hard to read */
+        background: rgba(255, 255, 255, .97);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .toolbar {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    /* light blur only: a heavy one makes low-end phones stutter when the drawer opens */
+    .overlay {
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+    }
+}
+
+/*-----3. Tap and click targets (Fitts)-----
+   Sizes only grow, layouts stay the same. Touch screens get the full 44px,
+   mouse users get a slightly tighter 38px so the cart doesn't feel bloated. */
+.chip,
+.cart-btn {
+    min-height: var(--touch-min);
+}
+
+.qty button {
+    width: 38px;
+    height: 38px;
+}
+
+.cart-remove {
+    min-height: 32px;
+}
+
+.toast-close {
+    width: 32px;
+    height: 32px;
+}
+
+@media (pointer: coarse) {
+
+    .chip {
+        min-height: var(--touch-min);
+    }
+
+    .icon-btn {
+        min-width: var(--touch-min);
+        min-height: var(--touch-min);
+    }
+
+    .qty button {
+        width: var(--touch-min);
+        height: var(--touch-min);
+    }
+
+    .cart-remove {
+        min-height: var(--touch-min);
+        padding: .4rem .9rem;
+    }
+
+    .toast-close {
+        width: var(--touch-min);
+        height: var(--touch-min);
+    }
+
+    .td-select-option {
+        min-height: 48px;
+    }
+
+    /* "Add to cart" on every product card is a .btn-small, the most-used button on the site */
+    .btn-small {
+        min-height: var(--touch-min);
+    }
+
+    /* product name inside the cart drawer: a text link, so give it room above and below */
+    .cart-item-link {
+        display: inline-block;
+        padding-block: .4rem;
+    }
+
+    .link,
+    .site-header .logo,
+    .footer-list a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-min);
+    }
+
+    .product-thumb {
+        flex-basis: 76px;
+        height: 60px;
+    }
+}
+
+/* the filter panel's padding pushed the last category chip off a 390px screen,
+   so on small phones the chips and panel get a touch tighter (they still scroll on narrower ones) */
+@media (max-width: 480px) {
+
+    .toolbar {
+        padding: .6rem;
+    }
+
+    .chips {
+        gap: .4rem;
+    }
+
+    .chip {
+        padding-inline: .75rem;
+    }
+}
+
+/* hover lift and image zoom get "stuck" after a tap on touch screens */
+@media (hover: none) {
+
+    .card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .card:hover .card-media img {
+        transform: none;
+    }
+}
+
+/*-----4. Instant feedback (Doherty)-----
+   The admin already disables a button and swaps its label while saving
+   (it sets data-original-text). This adds the spinner without any JS change. */
+.btn:disabled[data-original-text] {
+    opacity: .85;
+    cursor: progress;
+}
+
+.btn:disabled[data-original-text]::before {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: td-spin .7s linear infinite;
+}
+
+@keyframes td-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/*-----5. Shared interaction building blocks-----*/
+
+/* pulse to confirm: add .is-pulsing for one beat, remove it afterwards */
+@keyframes td-confirm-pulse {
+    0% {
+        box-shadow: 0 0 0 0 var(--accent);
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        box-shadow: 0 0 0 14px transparent;
+        transform: scale(1);
+    }
+}
+
+.is-pulsing {
+    animation: td-confirm-pulse .55s var(--ease-out) 1;
+}
+
+/* crossfade two icons with a little blur. Markup: <span class="icon-swap"><svg/><svg/></span>
+   Toggle .is-swapped, or put it inside a button whose aria-expanded flips. Icons only, never text. */
+.icon-swap {
+    display: inline-grid;
+    place-items: center;
+}
+
+.icon-swap>svg {
+    width: 100%;
+    height: 100%;
+}
+
+.icon-swap>* {
+    grid-area: 1 / 1;
+    transition: opacity var(--dur-med) var(--ease-out),
+        filter var(--dur-med) var(--ease-out),
+        transform var(--dur-med) var(--ease-out);
+}
+
+.icon-swap>:last-child,
+.icon-swap.is-swapped>:first-child,
+[aria-expanded="true"]>.icon-swap>:first-child {
+    opacity: 0;
+    filter: blur(4px);
+    transform: scale(.6);
+}
+
+.icon-swap.is-swapped>:last-child,
+[aria-expanded="true"]>.icon-swap>:last-child {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+
+/* expand the same element instead of opening a new panel.
+   Markup: <div class="expandable"><div class="expandable-inner">...</div></div> */
+.expandable {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-med) var(--ease-out);
+}
+
+.expandable>.expandable-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.expandable:not(.is-open)>.expandable-inner {
+    /* keeps hidden links and buttons out of the tab order once collapsed */
+    visibility: hidden;
+    transition: visibility 0s linear var(--dur-med);
+}
+
+.expandable.is-open {
+    grid-template-rows: 1fr;
+}
+
+/* skeletons: give them the same size as the real content so nothing jumps when it arrives */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    color: transparent;
+    pointer-events: none;
+    user-select: none;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+    animation: td-shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-line {
+    height: .9em;
+    margin: .55em 0;
+}
+
+.skeleton-line.is-short {
+    width: 45%;
+}
+
+@keyframes td-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* real content fading in where a skeleton used to be */
+.fade-in {
+    animation: td-fade-in var(--dur-med) var(--ease-out) both;
+}
+
+@keyframes td-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/*-----6. Accessibility fallbacks-----*/
+@media (prefers-reduced-transparency: reduce) {
+
+    .site-header,
+    .product-sticky-bar,
+    .td-select-menu,
+    .toolbar {
+        background: var(--surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    .overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(17, 17, 17, .6);
+    }
+}
+
+@media (forced-colors: active) {
+
+    .site-header,
+    .product-sticky-bar,
+    .td-select-menu,
+    .toolbar {
+        border: 1px solid CanvasText;
+    }
+}
+
+/*-----Mobile Shop Toolbar-----*/
+@media (max-width: 767px) {
+    .toolbar {
+        position: sticky;
+        top: 64px;
+        z-index: 20;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        /* Slightly inset so it doesn't stretch across the entire screen */
+        width: calc(100% - .5rem);
+        margin-inline: auto;
+        padding: .5rem;
+
+        border-radius: var(--radius-lg);
+        transition: border-radius .2s ease;
+    }
+
+    /* Remove only the upper corners while the toolbar is stuck */
+    .toolbar.is-stuck {
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .toolbar-main {
+        display: flex;
+        align-items: center;
+        gap: .4rem;
+        min-width: 0;
+        width: 100%;
+    }
+
+    /* Horizontally scrollable category chips */
+    .toolbar .chips {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 0;
+        gap: .4rem;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .toolbar .chips::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Search and filter icons */
+    .toolbar-actions {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: .2rem;
+    }
+
+    .toolbar-actions button {
+        display: grid;
+        place-items: center;
+        width: var(--touch-min, 44px);
+        height: var(--touch-min, 44px);
+        padding: 0;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: var(--glass-bg-strong);
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+        transition: background .15s, border-color .15s;
+    }
+
+    .toolbar-actions button:active {
+        background: var(--tint);
+        border-color: var(--accent);
+    }
+
+    .toolbar-actions button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    .toolbar-actions button svg {
+        display: block;
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: none;
+    }
+
+    .toolbar-actions .icon-swap {
+        width: 21px;
+        height: 21px;
+    }
+
+    /* Expandable search and sorting area */
+    .toolbar-right {
+        display: none;
+        flex-direction: column;
+        gap: .65rem;
+        width: 100%;
+        padding-top: .65rem;
+    }
+
+    .toolbar.mobile-search-open .toolbar-right,
+    .toolbar.mobile-filter-open .toolbar-right {
+        display: flex;
+    }
+
+    .toolbar-search-panel,
+    .toolbar-filter-panel {
+        display: none;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toolbar.mobile-search-open .toolbar-search-panel {
+        display: block;
+    }
+
+    .toolbar.mobile-filter-open .toolbar-filter-panel {
+        display: block;
+    }
+
+    /* Keep the search field consistent with the original site styling */
+    .toolbar-search-panel input {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: .55rem 1rem;
+        font: inherit;
+        font-size: .95rem;
+        color: var(--text);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(17, 17, 17, .04);
+    }
+
+    /* Keep the same custom sort trigger used by the desktop toolbar. */
+    .toolbar-filter-panel .td-select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toolbar-filter-panel .td-select-option {
+        min-height: 48px;
+    }
+
+    .toolbar-search-panel input:focus,
+    .toolbar-filter-panel .td-select-trigger:focus-visible {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--glow);
+    }
+}
+
+/*-----Desktop Shop Toolbar-----*/
+@media (min-width: 768px) {
+    .toolbar-main {
+        display: contents;
+    }
+
+    .toolbar-actions {
+        display: none;
+    }
+
+    .toolbar-right {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: .65rem;
+        width: auto;
+        flex: 1 1 420px;
+    }
+
+    .toolbar-search-panel,
+    .toolbar-filter-panel {
+        display: block;
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .toolbar-search-panel input,
+    .toolbar-filter-panel select,
+    .toolbar-filter-panel .td-select {
+        width: 100%;
+    }
+}

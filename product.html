@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Product - TechDistrict</title>
     <meta name="description"
         content="View product specifications, pricing and availability at TechDistrict Ghana.">
@@ -15,8 +15,13 @@
     <header class="site-header">
         <div class="container nav">
             <a href="index.html" class="logo">Tech<span>District</span></a>
-            <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"
-                aria-controls="primary-nav">&#9776;</button>
+            <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="primary-nav">
+                <span class="icon-swap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                </span>
+            </button>
             <nav class="nav-links" id="primary-nav" aria-label="Primary">
                 <a href="index.html">Home</a>
                 <a href="shop.html">Shop</a>
@@ -29,9 +34,15 @@
     </header>
     <main>
         <section class="section">
-            <div class="container product-detail" id="product-detail"></div>
+            <div class="container product-detail" id="product-detail" aria-busy="true"></div>
         </section>
         <div class="product-sticky-bar" id="product-sticky-bar" hidden></div>
+        <section class="section recently-viewed-section" id="product-recently-viewed" aria-labelledby="product-recently-viewed-title" hidden>
+            <div class="container">
+                <h2 id="product-recently-viewed-title">Recently viewed</h2>
+                <div class="grid" id="product-recently-viewed-grid"></div>
+            </div>
+        </section>
     </main>
     <footer class="site-footer">
         <div class="container footer-grid">

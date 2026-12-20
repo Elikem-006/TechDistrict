@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Buy HP, Dell & Lenovo Laptops in Ghana at TechDistrict</title>
     <meta name="description" content="Browse laptops, bags and accessories at TechDistrict.">
     <link rel="icon" type="image/png" href="favicon.png">
@@ -14,8 +14,13 @@
     <header class="site-header">
         <div class="container nav">
             <a href="index.html" class="logo">Tech<span>District</span></a>
-            <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"
-                aria-controls="primary-nav">&#9776;</button>
+            <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false"
+                aria-controls="primary-nav">
+                <span class="icon-swap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                </span>
+            </button>
             <nav class="nav-links" id="primary-nav" aria-label="Primary">
                 <a href="index.html">Home</a>
                 <a href="shop.html" aria-current="page">Shop</a>
@@ -36,19 +41,50 @@
         <section class="section">
             <div class="container">
                 <div class="toolbar">
-                    <div class="chips" id="filters"></div>
+                    <div class="toolbar-main">
+                        <div class="chips" id="filters"></div>
+
+                        <div class="toolbar-actions">
+                            <button type="button" id="mobile-search-toggle" aria-label="Open search"
+                                aria-expanded="false">
+                                <span class="icon-swap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" id="mobile-filter-toggle" aria-label="Open sorting options"
+                                aria-expanded="false">
+                                <span class="icon-swap" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10m-7 6h4"></path></svg>
+                                    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
                     <div class="toolbar-right">
-                        <input type="search" id="search" placeholder="Search products…" aria-label="Search products">
-                        <select id="sort" aria-label="Sort products">
-                            <option value="featured">Featured</option>
-                            <option value="price-asc">Price: low to high</option>
-                            <option value="price-desc">Price: high to low</option>
-                            <option value="name">Name A-Z</option>
-                        </select>
+                        <div class="toolbar-search-panel">
+                            <input type="search" id="search" placeholder="Search products..."
+                                aria-label="Search products">
+                        </div>
+
+                        <div class="toolbar-filter-panel">
+                            <select id="sort" aria-label="Sort products">
+                                <option value="featured">Featured</option>
+                                <option value="price-asc">Price: low to high</option>
+                                <option value="price-desc">Price: high to low</option>
+                                <option value="name">Name A-Z</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
                 <p class="result-count" id="result-count"></p>
-                <div class="grid" id="product-grid"></div>
+                <div class="grid" id="product-grid" aria-busy="true"></div>
+                <section class="recently-viewed" id="recently-viewed" aria-labelledby="recently-viewed-title" hidden>
+                    <h2 id="recently-viewed-title">Recently viewed</h2>
+                    <div class="grid" id="recently-viewed-grid"></div>
+                </section>
             </div>
         </section>
     </main>
@@ -89,7 +125,8 @@
         </div>
         <ul class="cart-items" id="cart-items"></ul>
         <div class="cart-foot">
-            <p class="cart-shipping" id="cart-shipping">Add a laptop + a bag or accessory to qualify for free delivery in Accra.</p>
+            <p class="cart-shipping" id="cart-shipping">Add a laptop + a bag or accessory to qualify for free delivery
+                in Accra.</p>
             <div class="cart-total">
                 <span>Total</span><strong id="cart-total">GHS 0.00</strong>
             </div>
@@ -100,10 +137,10 @@
 
     <script src="products.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="supabase-config.js"></script>
-<script src="supabase-client.js"></script>
-<script src="storefront-data.js"></script>
-<script src="cart.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="storefront-data.js"></script>
+    <script src="cart.js"></script>
     <script src="shop.js"></script>
 </body>
 
